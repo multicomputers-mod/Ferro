@@ -95,7 +95,7 @@ public class CoroutineLib extends TwoArgFunction {
 		coroutine.set("resume", new resume());
 		coroutine.set("running", new running());
 		coroutine.set("status", new status());
-		coroutine.set("yield", new yield());
+		coroutine.set("yield", new yield_());
 		coroutine.set("wrap", new wrap());
 		env.set("coroutine", coroutine);
 		if (!env.get("package").isnil())
@@ -134,7 +134,7 @@ public class CoroutineLib extends TwoArgFunction {
 		}
 	}
 
-	final class yield extends VarArgFunction {
+	final class yield_ extends VarArgFunction {
 		@Override
 		public Varargs invoke(Varargs args) {
 			return globals.yield(args);
