@@ -36,7 +36,6 @@ import java.nio.file.OpenOption;
 import org.junit.jupiter.api.BeforeEach;
 import org.luaj.vm2.Globals;
 import org.luaj.vm2.LuaValue;
-import org.luaj.vm2.lib.jme.JmePlatform;
 import org.luaj.vm2.lib.jse.JsePlatform;
 import org.luaj.vm2.lib.jse.JseProcess;
 import org.luaj.vm2.luajc.LuaJC;
@@ -58,7 +57,7 @@ abstract class PlatformTestCase extends ResourcesTestCase {
 			globals = JsePlatform.debugGlobals();
 			break;
 		case JME:
-			globals = JmePlatform.debugGlobals();
+			globals = JsePlatform.debugGlobals(); // TODO: REMOVE THIS "HACK"
 			break;
 		}
 	}

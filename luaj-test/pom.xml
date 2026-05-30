@@ -22,11 +22,6 @@
 		</dependency>
 		<dependency>
 			<groupId>org.luaj</groupId>
-			<artifactId>luaj-jme</artifactId>
-			<version>${project.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.luaj</groupId>
 			<artifactId>luaj-jse</artifactId>
 			<version>${project.version}</version>
 		</dependency>

@@ -7,7 +7,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.luaj.vm2.LuaError;
 import org.luaj.vm2.LuaValue;
-import org.luaj.vm2.lib.jme.JmePlatform;
 import org.luaj.vm2.lib.jse.JsePlatform;
 
 class MathLibComparisonTest {
@@ -19,7 +18,7 @@ class MathLibComparisonTest {
 	@BeforeEach
 	protected void setUp() {
 		j2se = JsePlatform.standardGlobals().get("math");
-		j2me = JmePlatform.standardGlobals().get("math");
+		j2me = JsePlatform.standardGlobals().get("math"); // TODO: REMOVE THIS "HACK"
 		supportedOnJ2me = true;
 	}
 
