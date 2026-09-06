@@ -23,9 +23,54 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+configurations {
+    javacc
+}
+
 dependencies {
-    implementation project(':luaj-core')
-    implementation project(':luaj-jse')
+    implementation 'org.apache.bcel:bcel:5.2'
+
+    javacc 'net.java.dev.javacc:javacc:7.0.13'
+}
+
+def javaccSrcDir = file('src/main/javacc')
+def javaccOutDir = layout.buildDirectory.dir('generated-sources/javacc/org/luaj/vm2/parser')
+
+def grammars = ['Lua51.jj', 'Lua52.jj', 'LuaParser.jj']
+
+def javaccTasks = grammars.collect { grammar ->
+    def taskName = 'javacc' + grammar.replace('.jj', '')
+    tasks.register(taskName, JavaExec) {
+        def outDir = javaccOutDir.get().asFile
+        inputs.file(new File(javaccSrcDir, grammar))
+        outputs.dir(outDir)
+        doFirst {
+            outDir.mkdirs()
+        }
+        classpath = configurations.javacc
+        mainClass.set('org.javacc.parser.Main')
+        args = ["-OUTPUT_DIRECTORY=${outDir}", new File(javaccSrcDir, grammar).absolutePath]
+    }
+}
+
+tasks.register('generateParsers') {
+    dependsOn javaccTasks
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir(layout.buildDirectory.dir('generated-sources/javacc'))
+        }
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn 'generateParsers'
+}
+
+tasks.named('sourcesJar') {
+    dependsOn 'generateParsers'
 }
 
 shadowJar {
@@ -37,11 +82,6 @@ shadowJar {
     exclude '**/luajc/**'
     exclude '**/script/**'
     exclude '*.class'
-
-    dependencies {
-        include(project(':luaj-core'))
-        include(project(':luaj-jse'))
-    }
 }
 
 publishing {
