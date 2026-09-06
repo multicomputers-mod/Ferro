@@ -1,5 +1,5 @@
 # Ferro // fork of LuaJ
-Ferro is a Lua implementation for Java, designed for use in the Minecraft mod [OpenComputers: Reanimated](https://gitlab.com/leadway-team/OpenComputers-Reanimated). It is based on [OC-LuaJ](https://github.com/MightyPirates/OC-LuaJ), which in turn is based on [LuaJ 3.0.2](https://github.com/luaj/luaj/releases/tag/v3.0.2).  
+Ferro is a Lua implementation for Java, designed for use in the Minecraft mod [OpenComputers: Reanimated](https://github.com/OpenComputers-Reanimated/OpenComputers-Reanimated). It is based on [OC-LuaJ](https://github.com/MightyPirates/OC-LuaJ), which in turn is based on [LuaJ 3.0.2](https://github.com/luaj/luaj/releases/tag/v3.0.2).  
 
 ## Using
 Bad idea.  
