@@ -110,17 +110,18 @@ public class JsePlatform {
 	public static Globals standardGlobals() {
 		Globals globals = new Globals();
 		globals.load(new JseBaseLib());
-		globals.load(new PackageLib());
+		//globals.load(new PackageLib());
 		globals.load(new Bit32Lib());
 		globals.load(new TableLib());
 		globals.load(new JseStringLib());
 		globals.load(new CoroutineLib());
 		globals.load(new JseMathLib());
-		globals.load(new JseIoLib());
+		/*globals.load(new JseIoLib());
 		globals.load(new JseOsLib());
-		globals.load(new LuajavaLib());
+		globals.load(new LuajavaLib());*/
 		LoadState.install(globals);
 		LuaC.install(globals);
+        System.out.println("Hello from Ferro!");
 		return globals;
 	}
 

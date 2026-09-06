@@ -107,13 +107,13 @@ public class BaseLib extends TwoArgFunction implements ResourceFinder {
 		env.set("_VERSION", Lua._VERSION);
 		env.set("assert", new _assert());
 		env.set("collectgarbage", new collectgarbage());
-		env.set("dofile", new dofile());
+		//env.set("dofile", new dofile());
 		env.set("error", new error());
 		env.set("getmetatable", new getmetatable());
 		env.set("load", new load());
-		env.set("loadfile", new loadfile());
+		//env.set("loadfile", new loadfile());
 		env.set("pcall", new pcall());
-		env.set("print", new print(this));
+		//env.set("print", new print(this));
 		env.set("rawequal", new rawequal());
 		env.set("rawget", new rawget());
 		env.set("rawlen", new rawlen());
@@ -172,7 +172,7 @@ public class BaseLib extends TwoArgFunction implements ResourceFinder {
 		}
 	}
 
-	// "dofile", // ( filename ) -> result1, ...
+	/* "dofile", // ( filename ) -> result1, ...
 	final class dofile extends VarArgFunction {
 		public Varargs invoke(Varargs args) {
 			args.argcheck(args.isstring(1) || args.isnil(1), 1, "filename must be string or nil");
@@ -182,7 +182,7 @@ public class BaseLib extends TwoArgFunction implements ResourceFinder {
 					loadFile( args.checkjstring(1), "bt", globals );
 			return v.isnil(1)? error(v.tojstring(2)): v.arg1().invoke();
 		}
-	}
+	}*/
 
 	// "error", // ( message [,level] ) -> ERR
 	static final class error extends TwoArgFunction {
@@ -218,7 +218,7 @@ public class BaseLib extends TwoArgFunction implements ResourceFinder {
 		}
 	}
 
-	// "loadfile", // ( [filename [, mode [, env]]] ) -> chunk | nil, msg
+	/* "loadfile", // ( [filename [, mode [, env]]] ) -> chunk | nil, msg
 	final class loadfile extends VarArgFunction {
 		@Override
 		public Varargs invoke(Varargs args) {
@@ -230,7 +230,7 @@ public class BaseLib extends TwoArgFunction implements ResourceFinder {
 				loadStream( globals.STDIN, "=stdin", mode, env ):
 				loadFile( filename, mode, env );
 		}
-	}
+	}*/
 		
 	// "pcall", // (f, arg1, ...) -> status, result1, ...
 	final class pcall extends VarArgFunction {
@@ -254,7 +254,7 @@ public class BaseLib extends TwoArgFunction implements ResourceFinder {
 		}
 	}
 
-	// "print", // (...) -> void
+	/* "print", // (...) -> void
 	final class print extends VarArgFunction {
 		final BaseLib baselib;
 		print(BaseLib baselib) {
@@ -272,7 +272,7 @@ public class BaseLib extends TwoArgFunction implements ResourceFinder {
 			globals.STDOUT.print('\n');
 			return NONE;
 		}
-	}
+	}*/
 
 	// "rawequal", // (v1, v2) -> boolean
 	static final class rawequal extends LibFunction {

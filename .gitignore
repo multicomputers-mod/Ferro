@@ -1,6 +1,6 @@
-target/
+build/
 .classpath
 .project
 .settings/
 .idea/
-dependency-reduced-pom.xml
+.gradle/

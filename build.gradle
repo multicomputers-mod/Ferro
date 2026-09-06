@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '8.3.10'
+    id 'maven-publish'
+}
+
+group = 'li.cil.repack.org.luaj'
+version = '3.0-SNAPSHOT'
+description = 'Ferro for OC:Reanimated'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    implementation project(':luaj-core')
+    implementation project(':luaj-jse')
+}
+
+shadowJar {
+    archiveBaseName.set('oc-luaj')
+    archiveClassifier.set('')
+
+    relocate 'org.luaj', 'li.cil.repack.org.luaj'
+
+    exclude '**/luajc/**'
+    exclude '**/script/**'
+    exclude '*.class'
+
+    dependencies {
+        include(project(':luaj-core'))
+        include(project(':luaj-jse'))
+    }
+}
+
+publishing {
+    publications {
+        shadow(MavenPublication) {
+            from components.shadow
+            groupId = project.group
+            artifactId = 'oc-luaj'
+            version = project.version
+        }
+    }
+}
+
+tasks.build.dependsOn shadowJar

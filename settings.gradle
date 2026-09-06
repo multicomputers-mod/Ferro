@@ -1,0 +1,4 @@
+rootProject.name = 'luaj-parent'
+
+include 'luaj-core'
+include 'luaj-jse'
