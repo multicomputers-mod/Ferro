@@ -52,7 +52,7 @@ import org.luaj.vm2.Varargs;
  * JSE platform.
  * <p>
  * Typically, this library is included as part of a call to either
- * {@link org.luaj.vm2.lib.jse.JsePlatform#standardGlobals()} or
+ * {@link CorePlatform#standardGlobals()} or
  * {@link org.luaj.vm2.lib.jme.JmePlatform#standardGlobals()}
  *
  * <pre>
@@ -63,7 +63,7 @@ import org.luaj.vm2.Varargs;
  * }
  * </pre>
  *
- * When using {@link org.luaj.vm2.lib.jse.JsePlatform} as in this example, the
+ * When using {@link CorePlatform} as in this example, the
  * subclass {@link org.luaj.vm2.lib.jse.JseMathLib} will be included, which also
  * includes this base functionality.
  * <p>
@@ -88,7 +88,7 @@ import org.luaj.vm2.Varargs;
  * corresponding library in C.
  *
  * @see LibFunction
- * @see org.luaj.vm2.lib.jse.JsePlatform
+ * @see CorePlatform
  * @see org.luaj.vm2.lib.jme.JmePlatform
  * @see org.luaj.vm2.lib.jse.JseMathLib
  * @see <a href="http://www.lua.org/manual/5.2/manual.html#6.6">Lua 5.2 Math Lib
@@ -100,7 +100,6 @@ public class MathLib extends TwoArgFunction {
 	 * Pointer to the latest MathLib instance, used only to dispatch math.exp to
 	 * tha correct platform math library.
 	 */
-	public static MathLib MATHLIB = null;
 
 	/**
 	 * Construct a MathLib, which can be initialized by calling it with a
@@ -108,7 +107,6 @@ public class MathLib extends TwoArgFunction {
 	 * {@link #call(LuaValue, LuaValue)}.
 	 */
 	public MathLib() {
-		MATHLIB = this;
 	}
 
 	/**
@@ -128,7 +126,7 @@ public class MathLib extends TwoArgFunction {
 		math.set("ceil", new ceil());
 		math.set("cos", new cos());
 		math.set("deg", new deg());
-		math.set("exp", new exp(this));
+		math.set("exp", new exp());
 		math.set("floor", new floor());
 		math.set("fmod", new fmod());
 		math.set("frexp", new frexp());
@@ -146,6 +144,14 @@ public class MathLib extends TwoArgFunction {
 		math.set("sin", new sin());
 		math.set("sqrt", new sqrt());
 		math.set("tan", new tan());
+        math.set("acos", new acos());
+        math.set("asin", new asin());
+        math.set("atan", new atan());
+        math.set("atan2", new atan2());
+        math.set("cosh", new cosh());
+        math.set("log", new log());
+        math.set("sinh", new sinh());
+        math.set("tanh", new tanh());
 		env.set("math", math);
 		if (!env.get("package").isnil())
 			env.get("package").get("loaded").set("math", math);
@@ -215,18 +221,60 @@ public class MathLib extends TwoArgFunction {
 		protected double call(double d) { return Math.tan(d); }
 	}
 
-	static final class exp extends UnaryOp {
-		final MathLib mathlib;
+    static final class acos extends UnaryOp {
+        @Override
+        protected double call(double d) { return Math.acos(d); }
+    }
 
-		exp(MathLib mathlib) {
-			this.mathlib = mathlib;
-		}
+    static final class asin extends UnaryOp {
+        @Override
+        protected double call(double d) { return Math.asin(d); }
+    }
 
-		@Override
-		protected double call(double d) {
-			return mathlib.dpow_lib(Math.E, d);
-		}
-	}
+    static final class atan extends TwoArgFunction {
+        @Override
+        public LuaValue call(LuaValue x, LuaValue y) {
+            return valueOf(Math.atan2(x.checkdouble(), y.optdouble(1)));
+        }
+    }
+
+    static final class atan2 extends TwoArgFunction {
+        @Override
+        public LuaValue call(LuaValue x, LuaValue y) {
+            return valueOf(Math.atan2(x.checkdouble(), y.checkdouble()));
+        }
+    }
+
+    static final class cosh extends UnaryOp {
+        @Override
+        protected double call(double d) { return Math.cosh(d); }
+    }
+
+    static final class log extends TwoArgFunction {
+        @Override
+        public LuaValue call(LuaValue x, LuaValue base) {
+            double nat = Math.log(x.checkdouble());
+            double b = base.optdouble(Math.E);
+            if (b != Math.E)
+                nat /= Math.log(b);
+            return valueOf(nat);
+        }
+    }
+
+    static final class sinh extends UnaryOp {
+        @Override
+        protected double call(double d) { return Math.sinh(d); }
+    }
+
+    static final class tanh extends UnaryOp {
+        @Override
+        protected double call(double d) { return Math.tanh(d); }
+    }
+
+    static final class exp extends UnaryOp {
+        @Override
+        protected double call(double d) { return Math.exp(d); }
+    }
 
 	static final class fmod extends TwoArgFunction {
 		@Override
@@ -248,12 +296,10 @@ public class MathLib extends TwoArgFunction {
 		}
 	}
 
-	static final class pow extends BinaryOp {
-		@Override
-		protected double call(double x, double y) {
-			return MathLib.dpow_default(x, y);
-		}
-	}
+    static final class pow extends BinaryOp {
+        @Override
+        protected double call(double x, double y) { return Math.pow(x, y); }
+    }
 
 	static class frexp extends VarArgFunction {
 		@Override
@@ -357,40 +403,10 @@ public class MathLib extends TwoArgFunction {
 	 * math library installed
 	 */
 	public static LuaValue dpow(double a, double b) {
-		return LuaDouble.valueOf(MATHLIB != null? MATHLIB.dpow_lib(a, b): dpow_default(a, b));
+        return LuaDouble.valueOf(Math.pow(a, b));
 	}
 
 	public static double dpow_d(double a, double b) {
-		return MATHLIB != null? MATHLIB.dpow_lib(a, b): dpow_default(a, b);
+        return Math.pow(a, b);
 	}
-
-	/**
-	 * Hook to override default dpow behavior with faster implementation.
-	 */
-	public double dpow_lib(double a, double b) {
-		return dpow_default(a, b);
-	}
-
-	/**
-	 * Default JME version computes using longhand heuristics.
-	 */
-	protected static double dpow_default(double a, double b) {
-		if (b < 0)
-			return 1/dpow_default(a, -b);
-		double p = 1;
-		int whole = (int) b;
-		for (double v = a; whole > 0; whole >>= 1, v *= v)
-			if ((whole & 1) != 0)
-				p *= v;
-		if ((b -= whole) > 0) {
-			int frac = (int) (0x10000*b);
-			for (; (frac & 0xffff) != 0; frac <<= 1) {
-				a = Math.sqrt(a);
-				if ((frac & 0x8000) != 0)
-					p *= a;
-			}
-		}
-		return p;
-	}
-
 }

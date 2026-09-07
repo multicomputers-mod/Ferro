@@ -25,7 +25,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
 import org.luaj.vm2.*;
-import org.luaj.vm2.compat.JavaCompat;
 import org.luaj.vm2.compiler.DumpState;
 
 /**
@@ -33,7 +32,7 @@ import org.luaj.vm2.compiler.DumpState;
  * library.
  * <p>
  * Typically, this library is included as part of a call to either
- * {@link org.luaj.vm2.lib.jse.JsePlatform#standardGlobals()} or {@link org.luaj.vm2.lib.jme.JmePlatform#standardGlobals()}
+ * {@link CorePlatform#standardGlobals()} or {@link org.luaj.vm2.lib.jme.JmePlatform#standardGlobals()}
  * <pre> {@code
  * Globals globals = JsePlatform.standardGlobals();
  * System.out.println( globals.get("string").get("upper").call( LuaValue.valueOf("abcde") ) );
@@ -51,7 +50,7 @@ import org.luaj.vm2.compiler.DumpState;
  * <p>
  * This is a direct port of the corresponding library in C.
  * @see LibFunction
- * @see org.luaj.vm2.lib.jse.JsePlatform
+ * @see CorePlatform
  * @see org.luaj.vm2.lib.jme.JmePlatform
  * @see <a href="http://www.lua.org/manual/5.2/manual.html#6.4">Lua 5.2 String Lib Reference</a>
  */
@@ -275,7 +274,7 @@ public class StringLib extends TwoArgFunction {
 									double j = args.checkdouble(arg);
 									if (Double.isNaN(j) || Double.isInfinite(j)) {
 										String nprefix = "";
-										if (JavaCompat.INSTANCE.doubleToRawLongBits(j) < 0)
+										if (Double.doubleToRawLongBits(j) < 0)
 											nprefix = "-";
 										else if (fdsc.explicitPlus)
 											nprefix = "+";
@@ -583,10 +582,16 @@ public class StringLib extends TwoArgFunction {
 				buf.append(b);
 		}
 	}
-	
-	protected String format(String src, double x) {
-		return String.valueOf(x);
-	}
+
+    protected String format(String src, double x) {
+        String out;
+        try {
+            out = String.format(src, Double.valueOf(x));
+        } catch (Throwable e) {
+            out = String.valueOf(x);
+        }
+        return out;
+    }
 	
 	/**
 	 * string.gmatch (s, pattern)

@@ -21,6 +21,8 @@
 ******************************************************************************/
 package org.luaj.vm2;
 
+import org.luaj.vm2.lib.CorePlatform;
+
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -48,7 +50,7 @@ import java.io.InputStream;
  * This should work regardless of which {@link Globals.Compiler} or
  * {@link Globals.Undumper} have been installed.
  * <p>
- * By default, when using {@link org.luaj.vm2.lib.jse.JsePlatform} or
+ * By default, when using {@link CorePlatform} or
  * {@link org.luaj.vm2.lib.jme.JmePlatform} to construct globals, the
  * {@link LoadState} default undumper is installed as the default
  * {@link Globals.Undumper}.

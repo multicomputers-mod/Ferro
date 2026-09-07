@@ -32,6 +32,7 @@ import org.luaj.vm2.LuaString;
 import org.luaj.vm2.LuaValue;
 import org.luaj.vm2.Prototype;
 import org.luaj.vm2.lib.BaseLib;
+import org.luaj.vm2.lib.CorePlatform;
 
 /**
  * Compiler for Lua.
@@ -49,7 +50,7 @@ import org.luaj.vm2.lib.BaseLib;
  *
  * <p>
  * The {@link LuaC} compiler is installed by default by both the
- * {@link org.luaj.vm2.lib.jse.JsePlatform} and
+ * {@link CorePlatform} and
  * {@link org.luaj.vm2.lib.jme.JmePlatform} classes, so in the following
  * example, the default {@link LuaC} compiler will be used:
  *
@@ -73,7 +74,7 @@ import org.luaj.vm2.lib.BaseLib;
  * @see Globals#compiler
  * @see Globals#loader
  * @see org.luaj.vm2.luajc.LuaJC
- * @see org.luaj.vm2.lib.jse.JsePlatform
+ * @see CorePlatform
  * @see org.luaj.vm2.lib.jme.JmePlatform
  * @see BaseLib
  * @see LuaValue

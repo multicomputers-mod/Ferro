@@ -50,7 +50,7 @@ import org.luaj.vm2.Varargs;
  * {@link org.luaj.vm2.luajc.LuaJC}, this cannot be done in all cases.
  * <p>
  * Typically, this library is included as part of a call to either
- * {@link org.luaj.vm2.lib.jse.JsePlatform#debugGlobals()} or
+ * {@link CorePlatform#debugGlobals()} or
  * {@link org.luaj.vm2.lib.jme.JmePlatform#debugGlobals()}
  *
  * <pre>
@@ -80,7 +80,7 @@ import org.luaj.vm2.Varargs;
  * exposed to client code in a shared server environment.
  *
  * @see LibFunction
- * @see org.luaj.vm2.lib.jse.JsePlatform
+ * @see CorePlatform
  * @see org.luaj.vm2.lib.jme.JmePlatform
  * @see <a href="http://www.lua.org/manual/5.2/manual.html#6.10">Lua 5.2 Debug
  *      Lib Reference</a>

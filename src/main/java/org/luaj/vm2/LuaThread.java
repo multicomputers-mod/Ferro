@@ -21,6 +21,8 @@
 ******************************************************************************/
 package org.luaj.vm2;
 
+import org.luaj.vm2.lib.CorePlatform;
+
 import java.lang.ref.WeakReference;
 
 /**
@@ -35,7 +37,7 @@ import java.lang.ref.WeakReference;
  * the constructor arguments {@link #LuaThread(Globals)} or
  * {@link #LuaThread(Globals, LuaValue)}.
  * <p>
- * The utility classes {@link org.luaj.vm2.lib.jse.JsePlatform} and
+ * The utility classes {@link CorePlatform} and
  * {@link org.luaj.vm2.lib.jme.JmePlatform} see to it that this {@link Globals}
  * are initialized properly.
  * <p>
@@ -59,7 +61,7 @@ import java.lang.ref.WeakReference;
  *
  *
  * @see LuaValue
- * @see org.luaj.vm2.lib.jse.JsePlatform
+ * @see CorePlatform
  * @see org.luaj.vm2.lib.jme.JmePlatform
  * @see org.luaj.vm2.lib.CoroutineLib
  */

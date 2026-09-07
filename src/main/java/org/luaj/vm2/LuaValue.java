@@ -21,6 +21,8 @@
 ******************************************************************************/
 package org.luaj.vm2;
 
+import org.luaj.vm2.lib.CorePlatform;
+
 /**
  * Base class for all concrete lua type values.
  * <p>
@@ -75,7 +77,7 @@ package org.luaj.vm2;
  * } </pre>
  * For this to work the file must be in the current directory, or in the class path,
  * dependening on the platform.
- * See {@link org.luaj.vm2.lib.jse.JsePlatform} and {@link org.luaj.vm2.lib.jme.JmePlatform} for details.
+ * See {@link CorePlatform} and {@link org.luaj.vm2.lib.jme.JmePlatform} for details.
  * <p>
  * In general a {@link LuaError} may be thrown on any operation when the
  * types supplied to any operation are illegal from a lua perspective.
@@ -101,7 +103,7 @@ package org.luaj.vm2;
  * {@link #MOD}, {@link #UNM}, {@link #LEN}, {@link #EQ}, {@link #LT},
  * {@link #LE}, {@link #TOSTRING}, {@link #CONCAT}, {@link PAIRS} and {@link IPAIRS}.
  * 
- * @see org.luaj.vm2.lib.jse.JsePlatform
+ * @see CorePlatform
  * @see org.luaj.vm2.lib.jme.JmePlatform
  * @see LoadState
  * @see Varargs

@@ -43,7 +43,7 @@ import org.luaj.vm2.Globals;
  * @see Globals#finder
  * @see org.luaj.vm2.lib.jse.JseBaseLib
  * @see org.luaj.vm2.lib.jme.JmePlatform
- * @see org.luaj.vm2.lib.jse.JsePlatform
+ * @see CorePlatform
  */
 public interface ResourceFinder {
 

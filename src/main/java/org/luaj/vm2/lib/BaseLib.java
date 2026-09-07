@@ -21,8 +21,7 @@
 ******************************************************************************/
 package org.luaj.vm2.lib;
 
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 
 import org.luaj.vm2.Globals;
 import org.luaj.vm2.Lua;
@@ -48,7 +47,7 @@ import org.luaj.vm2.Varargs;
  * directory lookup, use {@link org.luaj.vm2.lib.jse.JseBaseLib} instead.
  * <p>
  * Typically, this library is included as part of a call to either
- * {@link org.luaj.vm2.lib.jse.JsePlatform#standardGlobals()} or
+ * {@link CorePlatform#standardGlobals()} or
  * {@link org.luaj.vm2.lib.jme.JmePlatform#standardGlobals()}
  *
  * <pre>
@@ -81,7 +80,7 @@ import org.luaj.vm2.Varargs;
  * @see ResourceFinder
  * @see Globals#finder
  * @see LibFunction
- * @see org.luaj.vm2.lib.jse.JsePlatform
+ * @see CorePlatform
  * @see org.luaj.vm2.lib.jme.JmePlatform
  * @see <a href="http://www.lua.org/manual/5.2/manual.html#6.1">Lua 5.2 Base Lib
  *      Reference</a>
@@ -107,13 +106,10 @@ public class BaseLib extends TwoArgFunction implements ResourceFinder {
 		env.set("_VERSION", Lua._VERSION);
 		env.set("assert", new _assert());
 		env.set("collectgarbage", new collectgarbage());
-		//env.set("dofile", new dofile());
 		env.set("error", new error());
 		env.set("getmetatable", new getmetatable());
 		env.set("load", new load());
-		//env.set("loadfile", new loadfile());
 		env.set("pcall", new pcall());
-		//env.set("print", new print(this));
 		env.set("rawequal", new rawequal());
 		env.set("rawget", new rawget());
 		env.set("rawlen", new rawlen());
@@ -133,11 +129,16 @@ public class BaseLib extends TwoArgFunction implements ResourceFinder {
 		return env;
 	}
 
-	/** ResourceFinder implementation
-	 * 
-	 * Tries to open the file as a resource, which can work for JSE and JME.
-	 */
 	public InputStream findResource(String filename) {
+        File f = new File(filename);
+        if (f.exists()) {
+            try {
+                return new BufferedInputStream(new FileInputStream(f));
+            } catch (IOException ioe) {
+                return null;
+            }
+        }
+
 		return getClass().getResourceAsStream(filename.startsWith("/")? filename: "/"+filename);
 	}
 

@@ -28,8 +28,7 @@ import java.io.Reader;
 
 import org.luaj.vm2.lib.BaseLib;
 import org.luaj.vm2.lib.DebugLib;
-import org.luaj.vm2.lib.IoLib;
-import org.luaj.vm2.lib.PackageLib;
+import org.luaj.vm2.lib.CorePlatform;
 import org.luaj.vm2.lib.ResourceFinder;
 
 /**
@@ -39,7 +38,7 @@ import org.luaj.vm2.lib.ResourceFinder;
  *
  * <h3>Constructing and Initializing Instances</h3> Typically, this is
  * constructed indirectly by a call to
- * {@link org.luaj.vm2.lib.jse.JsePlatform#standardGlobals()} or
+ * {@link CorePlatform#standardGlobals()} or
  * {@link org.luaj.vm2.lib.jme.JmePlatform#standardGlobals()}, and then used to
  * load lua scripts for execution as in the following example.
  *
@@ -109,7 +108,7 @@ import org.luaj.vm2.lib.ResourceFinder;
  * </ul>
  *
  * <h3>Lua Environment Variables</h3> When using
- * {@link org.luaj.vm2.lib.jse.JsePlatform} or
+ * {@link CorePlatform} or
  * {@link org.luaj.vm2.lib.jme.JmePlatform}, these environment variables are
  * created within the Globals.
  * <ul>
@@ -123,7 +122,7 @@ import org.luaj.vm2.lib.ResourceFinder;
  * certain static immutable resources such as class data and string data.
  * <p>
  *
- * @see org.luaj.vm2.lib.jse.JsePlatform
+ * @see CorePlatform
  * @see org.luaj.vm2.lib.jme.JmePlatform
  * @see LuaValue
  * @see Compiler
@@ -135,15 +134,6 @@ import org.luaj.vm2.lib.ResourceFinder;
  */
 public class Globals extends LuaTable {
 
-	/** The current default input stream. */
-	public InputStream STDIN = null;
-
-	/** The current default output stream. */
-	public PrintStream STDOUT = System.out;
-
-	/** The current default error stream. */
-	public PrintStream STDERR = System.err;
-
 	/** The installed ResourceFinder for looking files by name. */
 	public ResourceFinder finder;
 
@@ -154,9 +144,6 @@ public class Globals extends LuaTable {
 
 	/** The BaseLib instance loaded into this Globals */
 	public BaseLib baselib;
-
-	/** The PackageLib instance loaded into this Globals */
-	public PackageLib package_;
 
 	/**
 	 * The DebugLib instance loaded into this Globals, or null if debugging is

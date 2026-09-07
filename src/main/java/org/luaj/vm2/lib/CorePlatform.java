@@ -19,23 +19,14 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  ******************************************************************************/
-package org.luaj.vm2.lib.jse;
+package org.luaj.vm2.lib;
 
 import org.luaj.vm2.Globals;
 import org.luaj.vm2.LoadState;
-import org.luaj.vm2.LuaValue;
-import org.luaj.vm2.Varargs;
 import org.luaj.vm2.compiler.LuaC;
-import org.luaj.vm2.lib.Bit32Lib;
-import org.luaj.vm2.lib.CoroutineLib;
-import org.luaj.vm2.lib.DebugLib;
-import org.luaj.vm2.lib.PackageLib;
-import org.luaj.vm2.lib.ResourceFinder;
-import org.luaj.vm2.lib.StringLib;
-import org.luaj.vm2.lib.TableLib;
 
 /**
- * The {@link org.luaj.vm2.lib.jse.JsePlatform} class is a convenience class to
+ * The {@link CorePlatform} class is a convenience class to
  * standardize how globals tables are initialized for the JSE platform.
  * <p>
  * It is used to allocate either a set of standard globals using
@@ -97,28 +88,24 @@ import org.luaj.vm2.lib.TableLib;
  * @see Globals
  * @see org.luaj.vm2.lib.jme.JmePlatform
  */
-public class JsePlatform {
+public class CorePlatform {
 
 	/**
 	 * Create a standard set of globals for JSE including all the libraries.
 	 *
 	 * @return Table of globals initialized with the standard JSE libraries
 	 * @see #debugGlobals()
-	 * @see org.luaj.vm2.lib.jse.JsePlatform
+	 * @see CorePlatform
 	 * @see org.luaj.vm2.lib.jme.JmePlatform
 	 */
 	public static Globals standardGlobals() {
 		Globals globals = new Globals();
-		globals.load(new JseBaseLib());
-		//globals.load(new PackageLib());
+		globals.load(new BaseLib());
 		globals.load(new Bit32Lib());
 		globals.load(new TableLib());
-		globals.load(new JseStringLib());
+		globals.load(new StringLib());
 		globals.load(new CoroutineLib());
-		globals.load(new JseMathLib());
-		/*globals.load(new JseIoLib());
-		globals.load(new JseOsLib());
-		globals.load(new LuajavaLib());*/
+		globals.load(new MathLib());
 		LoadState.install(globals);
 		LuaC.install(globals);
         System.out.println("Hello from Ferro!");
@@ -131,7 +118,7 @@ public class JsePlatform {
 	 * @return Table of globals initialized with the standard JSE and debug
 	 *         libraries
 	 * @see #standardGlobals()
-	 * @see org.luaj.vm2.lib.jse.JsePlatform
+	 * @see CorePlatform
 	 * @see org.luaj.vm2.lib.jme.JmePlatform
 	 * @see DebugLib
 	 */
@@ -139,25 +126,5 @@ public class JsePlatform {
 		Globals globals = standardGlobals();
 		globals.load(new DebugLib());
 		return globals;
-	}
-
-	/**
-	 * Simple wrapper for invoking a lua function with command line arguments.
-	 * The supplied function is first given a new Globals object as its
-	 * environment then the program is run with arguments.
-	 *
-	 * @return {@link Varargs} containing any values returned by mainChunk.
-	 */
-	public static Varargs luaMain(LuaValue mainChunk, String[] args) {
-		Globals g = standardGlobals();
-		int n = args.length;
-		LuaValue[] vargs = new LuaValue[args.length];
-		for (int i = 0; i < n; ++i)
-			vargs[i] = LuaValue.valueOf(args[i]);
-		LuaValue arg = LuaValue.listOf(vargs);
-		arg.set("n", n);
-		g.set("arg", arg);
-		mainChunk.initupvalue1(g);
-		return mainChunk.invoke(LuaValue.varargsOf(vargs));
 	}
 }
